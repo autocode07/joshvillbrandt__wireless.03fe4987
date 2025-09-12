@@ -375,18 +375,23 @@ class WpasupplicantWireless(WirelessDriver):
 
     # return a list of wireless adapters
     def interfaces(self):
-        # grab list of interfaces
+        # grab list of interfaces using iwconfig
         response = cmd('iwconfig')
-
+    
         # parse response
         interfaces = []
         for line in response.splitlines():
-            if len(line) > 0 and not line.startswith(' '):
-                # this line contains an interface name!
-                if 'no wireless extensions' not in line:
-                    # this is a wireless interface
-                    interfaces.append(line.split()[0])
-
+            # skip lines that indicate no wireless extensions
+            if 'no wireless extensions' in line:
+                continue
+            # look for lines that start with interface names (no leading whitespace)
+            # and contain wireless info (like IEEE 802.11)
+            if not line.startswith(' ') and line.strip() and ('IEEE 802.11' in line or 'ESSID:' in line):
+                # interface name is the first part before any spaces
+                interface_name = line.split()[0]
+                if interface_name not in interfaces:
+                    interfaces.append(interface_name)
+    
         # return list
         return interfaces
 

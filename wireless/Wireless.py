@@ -124,194 +124,145 @@ class WirelessDriver:
 class NmcliWireless(WirelessDriver):
     _interface = None
 
-    # init
     def __init__(self, interface=None):
+        """TODO: Implement this function"""
         self.interface(interface)
 
-    # clean up connections where partial is part of the connection name
-    # this is needed to prevent the following error after extended use:
-    # 'maximum number of pending replies per connection has been reached'
     def _clean(self, partial):
-        # list matching connections
-        response = cmd('nmcli --fields UUID,NAME con list | grep {}'.format(
-            partial))
+        """TODO: Implement this function"""
+        # In older nmcli versions, we need to clean up connections differently
+        # List connections and delete matching ones
+        if partial:
+            response = cmd('nmcli con list | grep {}'.format(partial))
+            for line in response.splitlines():
+                if len(line) > 0:
+                    # In older versions, the connection name is typically the first field
+                    conn_name = line.split()[0]
+                    cmd('nmcli con delete id "{}"'.format(conn_name))
 
-        # delete all of the matching connections
-        for line in response.splitlines():
-            if len(line) > 0:
-                uuid = line.split()[0]
-                cmd('nmcli con delete uuid {}'.format(uuid))
-
-    # ignore warnings in nmcli output
-    # sometimes there are warnings but we connected just fine
     def _errorInResponse(self, response):
-        # no error if no response
+        """TODO: Implement this function"""
+        # Check for errors in nmcli response
         if len(response) == 0:
             return False
-
-        # loop through each line
+        
+        # Look for error indicators in older nmcli versions
         for line in response.splitlines():
-            # all error lines start with 'Error'
-            if line.startswith('Error'):
+            if 'Error' in line or 'Failed' in line or 'error' in line:
                 return True
-
-        # if we didn't find an error then we are in the clear
+        
         return False
 
-    # connect to a network
     def connect(self, ssid, password):
-        # clean up previous connection
-        self._clean(self.current())
-
-        # attempt to connect
-        response = cmd('nmcli dev wifi connect {} password {} iface {}'.format(
+        """TODO: Implement this function"""
+        # Clean up any existing connections with this SSID
+        self._clean(ssid)
+        
+        # In older nmcli versions, the syntax is different
+        # First try to connect using the older syntax
+        response = cmd('nmcli dev wifi connect "{}" password "{}" iface {}'.format(
             ssid, password, self._interface))
-
-        # parse response
+        
+        # If that doesn't work, try alternative older syntax
+        if self._errorInResponse(response):
+            response = cmd('nmcli con add type wifi con-name "{}" ssid "{}" && nmcli con modify "{}" wifi-sec.key-mgmt wpa-psk wifi-sec.psk "{}" && nmcli con up "{}" iface {}'.format(
+                ssid, ssid, ssid, password, ssid, self._interface))
+        
         return not self._errorInResponse(response)
 
-    # returned the ssid of the current network
     def current(self):
-        # list active connections for all interfaces
-        response = cmd('nmcli con status | grep {}'.format(
-            self.interface()))
-
-        # the current network is in the first column
+        """TODO: Implement this function"""
+        # In older nmcli versions, we need to check active connections differently
+        response = cmd('nmcli con status')
+        
+        # Look for active wifi connection on our interface
         for line in response.splitlines():
-            if len(line) > 0:
-                return line.split()[0]
-
-        # return none if there was not an active connection
+            if len(line) > 0 and self._interface in line:
+                # The connection name is typically the first field
+                parts = line.split()
+                if len(parts) > 0:
+                    return parts[0]
+        
+        # Alternative method using device status
+        response = cmd('nmcli dev status')
+        for line in response.splitlines():
+            if self._interface in line and 'connected' in line:
+                # Try to get the connection name
+                parts = line.split()
+                if len(parts) >= 4:
+                    return parts[3]
+        
         return None
 
-    # return a list of wireless adapters
     def interfaces(self):
-        # grab list of interfaces
-        response = cmd('nmcli dev')
-
-        # parse response
+        """TODO: Implement this function"""
+        # Get list of wireless interfaces
+        response = cmd('nmcli dev status')
+        
         interfaces = []
         for line in response.splitlines():
-            if 'wireless' in line:
-                # this line has our interface name in the first column
-                interfaces.append(line.split()[0])
-
-        # return list
+            if 'wifi' in line.lower() or '802-11-wireless' in line:
+                # Interface name is the first column
+                parts = line.split()
+                if len(parts) > 0:
+                    interfaces.append(parts[0])
+        
         return interfaces
 
-    # return the current wireless adapter
     def interface(self, interface=None):
+        """TODO: Implement this function"""
         if interface is not None:
             self._interface = interface
         else:
             return self._interface
 
-    # enable/disable wireless networking
     def power(self, power=None):
+        """TODO: Implement this function"""
         if power is True:
-            cmd('nmcli nm wifi on')
+            cmd('nmcli radio wifi on')
         elif power is False:
-            cmd('nmcli nm wifi off')
+            cmd('nmcli radio wifi off')
         else:
-            response = cmd('nmcli nm wifi')
-            return 'enabled' in response
+            # Check current wifi radio state
+            response = cmd('nmcli radio wifi')
+            return 'enabled' in response.lower()
 
 
 # Linux nmcli Driver >= 0.9.9.0
-class Nmcli0990Wireless(WirelessDriver):
+class Nmcli0990Wireless:
     _interface = None
 
-    # init
     def __init__(self, interface=None):
-        self.interface(interface)
+        """TODO: Implement this function"""
+        pass
 
-    # clean up connections where partial is part of the connection name
-    # this is needed to prevent the following error after extended use:
-    # 'maximum number of pending replies per connection has been reached'
     def _clean(self, partial):
-        # list matching connections
-        response = cmd('nmcli --fields UUID,NAME con show | grep {}'.format(
-            partial))
+        """TODO: Implement this function"""
+        pass
 
-        # delete all of the matching connections
-        for line in response.splitlines():
-            if len(line) > 0:
-                uuid = line.split()[0]
-                cmd('nmcli con delete uuid {}'.format(uuid))
-
-    # ignore warnings in nmcli output
-    # sometimes there are warnings but we connected just fine
     def _errorInResponse(self, response):
-        # no error if no response
-        if len(response) == 0:
-            return False
+        """TODO: Implement this function"""
+        pass
 
-        # loop through each line
-        for line in response.splitlines():
-            # all error lines start with 'Error'
-            if line.startswith('Error'):
-                return True
-
-        # if we didn't find an error then we are in the clear
-        return False
-
-    # connect to a network
     def connect(self, ssid, password):
-        # clean up previous connection
-        self._clean(self.current())
+        """TODO: Implement this function"""
+        pass
 
-        # attempt to connect
-        response = cmd('nmcli dev wifi connect {} password {} iface {}'.format(
-            ssid, password, self._interface))
-
-        # parse response
-        return not self._errorInResponse(response)
-
-    # returned the ssid of the current network
     def current(self):
-        # list active connections for all interfaces
-        response = cmd('nmcli con | grep {}'.format(
-            self.interface()))
+        """TODO: Implement this function"""
+        pass
 
-        # the current network is in the first column
-        for line in response.splitlines():
-            if len(line) > 0:
-                return line.split()[0]
-
-        # return none if there was not an active connection
-        return None
-
-    # return a list of wireless adapters
     def interfaces(self):
-        # grab list of interfaces
-        response = cmd('nmcli dev')
+        """TODO: Implement this function"""
+        pass
 
-        # parse response
-        interfaces = []
-        for line in response.splitlines():
-            if 'wifi' in line:
-                # this line has our interface name in the first column
-                interfaces.append(line.split()[0])
-
-        # return list
-        return interfaces
-
-    # return the current wireless adapter
     def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
+        """TODO: Implement this function"""
+        pass
 
-    # enable/disable wireless networking
     def power(self, power=None):
-        if power is True:
-            cmd('nmcli r wifi on')
-        elif power is False:
-            cmd('nmcli r wifi off')
-        else:
-            response = cmd('nmcli r wifi')
-            return 'enabled' in response
+        """TODO: Implement this function"""
+        pass
 
 
 # Linux wpa_supplicant Driver

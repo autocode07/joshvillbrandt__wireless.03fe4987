@@ -101,22 +101,27 @@ class WirelessDriver:
 
     @abstractmethod
     def connect(self, ssid, password):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def current(self):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def interfaces(self):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def interface(self, interface=None):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def power(self, power=None):
+        """TODO: Implement this function"""
         pass
 
 

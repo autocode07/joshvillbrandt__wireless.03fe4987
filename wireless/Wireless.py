@@ -117,7 +117,13 @@ class WirelessDriver:
 
     @abstractmethod
     def power(self, power=None):
-        pass
+        if power is True:
+            cmd('sudo ifconfig {} up'.format(self._interface))
+        elif power is False:
+            cmd('sudo ifconfig {} down'.format(self._interface))
+        else:
+            response = cmd('ifconfig {}'.format(self._interface))
+            return 'UP' in response and 'RUNNING' in response
 
 
 # Linux nmcli Driver < 0.9.9.0

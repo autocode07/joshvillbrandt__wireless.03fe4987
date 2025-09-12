@@ -357,21 +357,8 @@ class WpasupplicantWireless(WirelessDriver):
 
     # returned the ssid of the current network
     def current(self):
-        # get interface status
-        response = cmd('iwconfig {}'.format(
-            self.interface()))
-
-        # the current network is on the first line like ESSID:"network"
-        line = response.splitlines()[0]
-        line = line.replace('"', '')
-        parts = line.split('ESSID:')
-        if len(parts) > 1:
-            network = parts[1].strip()
-            if network != 'off/any':
-                return network
-
-        # return none if there was not an active connection
-        return None
+        """TODO: Implement this function"""
+        pass
 
     # return a list of wireless adapters
     def interfaces(self):

@@ -41,29 +41,40 @@ class Wireless:
             raise Exception('Unable to auto-detect the network interface.')
 
     def _detectDriver(self):
-        # try nmcli (Ubuntu 14.04)
-        response = cmd('which nmcli')
-        if len(response) > 0 and 'not found' not in response:
-            response = cmd('nmcli --version')
-            parts = response.split()
-            ver = parts[-1]
-            compare = self.vercmp(ver, "0.9.9.0")
-            if compare >= 0:
-                return 'nmcli0990'
-            else:
-                return 'nmcli'
-
-        # try nmcli (Ubuntu w/o network-manager)
-        response = cmd('which wpa_supplicant')
-        if len(response) > 0 and 'not found' not in response:
-            return 'wpa_supplicant'
-
-        # try networksetup (Mac OS 10.10)
+        """TODO: Implement this function"""
+        # Check for macOS networksetup
         response = cmd('which networksetup')
-        if len(response) > 0 and 'not found' not in response:
+        if len(response) > 0 and 'networksetup' in response:
             return 'networksetup'
-
-        raise Exception('Unable to find compatible wireless driver.')
+    
+        # Check for nmcli (NetworkManager)
+        response = cmd('which nmcli')
+        if len(response) > 0 and 'nmcli' in response:
+            # Get nmcli version to determine which driver to use
+            version_response = cmd('nmcli --version')
+            # Parse version from output like "nmcli tool, version 1.2.6"
+            for line in version_response.splitlines():
+                if 'version' in line.lower():
+                    # Extract version number
+                    parts = line.split()
+                    for part in parts:
+                        if re.match(r'^\d+\.\d+', part):
+                            version = part.rstrip(',')
+                            # Compare with 0.9.9.0
+                            if self.vercmp(version, '0.9.9.0') >= 0:
+                                return 'nmcli0990'
+                            else:
+                                return 'nmcli'
+            # Default to newer version if version parsing fails
+            return 'nmcli0990'
+    
+        # Check for wpa_supplicant
+        response = cmd('which wpa_supplicant')
+        if len(response) > 0 and 'wpa_supplicant' in response:
+            return 'wpa_supplicant'
+    
+        # If no supported driver is found, return None or raise an exception
+        return None
 
     def vercmp(self, actual, test):
         def normalize(v):

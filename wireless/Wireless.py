@@ -306,11 +306,11 @@ class Nmcli0990Wireless(WirelessDriver):
     # enable/disable wireless networking
     def power(self, power=None):
         if power is True:
-            cmd('nmcli r wifi on')
+            cmd('nmcli radio wifi on')
         elif power is False:
-            cmd('nmcli r wifi off')
+            cmd('nmcli radio wifi off')
         else:
-            response = cmd('nmcli r wifi')
+            response = cmd('nmcli radio wifi')
             return 'enabled' in response
 
 

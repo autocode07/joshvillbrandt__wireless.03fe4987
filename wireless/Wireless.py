@@ -67,7 +67,8 @@ class Wireless:
 
     def vercmp(self, actual, test):
         def normalize(v):
-            return [int(x) for x in re.sub(r'(\.0+)*$', '', v).split(".")]
+            """TODO: Implement this function"""
+            pass
         return cmp(normalize(actual), normalize(test))
 
     # connect to a network

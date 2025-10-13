@@ -281,21 +281,6 @@ class Nmcli0990Wireless(WirelessDriver):
         # return none if there was not an active connection
         return None
 
-    # return a list of wireless adapters
-    def interfaces(self):
-        # grab list of interfaces
-        response = cmd('nmcli dev')
-
-        # parse response
-        interfaces = []
-        for line in response.splitlines():
-            if 'wifi' in line:
-                # this line has our interface name in the first column
-                interfaces.append(line.split()[0])
-
-        # return list
-        return interfaces
-
     # return the current wireless adapter
     def interface(self, interface=None):
         if interface is not None:

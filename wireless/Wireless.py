@@ -456,10 +456,12 @@ class NetworksetupWireless(WirelessDriver):
 
     # return the current wireless adapter
     def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
+        """TODO: Implement this function"""
+        if interface is None:
+            return getattr(self, '_interface', None)
         else:
-            return self._interface
+            self._interface = interface
+            return self
 
     # enable/disable wireless networking
     def power(self, power=None):

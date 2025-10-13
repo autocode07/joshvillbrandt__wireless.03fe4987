@@ -116,8 +116,21 @@ class WirelessDriver:
         pass
 
     @abstractmethod
-    def power(self, power=None):
-        pass
+    def power(self, power):
+        """TODO: Implement this function"""
+        if power == 0:
+            # Any number to the power of 0 is 1
+            # We need to return an appropriate "one" value for this type
+            # This assumes the class has a way to create a multiplicative identity
+            result = self.__class__(1) if hasattr(self.__class__, '__call__') else 1
+            return result
+        elif power > 0:
+            result = self
+            for _ in range(power - 1):
+                result = result * self
+            return result
+        else:
+            raise ValueError("Negative powers not supported")
 
 
 # Linux nmcli Driver < 0.9.9.0

@@ -221,23 +221,27 @@ class NmcliWireless(WirelessDriver):
 class Nmcli0990Wireless(WirelessDriver):
     _interface = None
 
-    # init
-    def __init__(self, interface=None):
-        self.interface(interface)
+    # return the current wireless adapter
+    def interface(self, interface=None):
+        if interface is not None:
+            self._interface = interface
+        else:
+            return self._interface
 
-    # clean up connections where partial is part of the connection name
-    # this is needed to prevent the following error after extended use:
-    # 'maximum number of pending replies per connection has been reached'
-    def _clean(self, partial):
-        # list matching connections
-        response = cmd('nmcli --fields UUID,NAME con show | grep {}'.format(
-            partial))
+    # return a list of wireless adapters
+    def interfaces(self):
+        # grab list of interfaces
+        response = cmd('nmcli dev')
 
-        # delete all of the matching connections
+        # parse response
+        interfaces = []
         for line in response.splitlines():
-            if len(line) > 0:
-                uuid = line.split()[0]
-                cmd('nmcli con delete uuid {}'.format(uuid))
+            if 'wifi' in line:
+                # this line has our interface name in the first column
+                interfaces.append(line.split()[0])
+
+        # return list
+        return interfaces
 
     # ignore warnings in nmcli output
     # sometimes there are warnings but we connected just fine
@@ -267,6 +271,16 @@ class Nmcli0990Wireless(WirelessDriver):
         # parse response
         return not self._errorInResponse(response)
 
+    # enable/disable wireless networking
+    def power(self, power=None):
+        if power is True:
+            cmd('nmcli r wifi on')
+        elif power is False:
+            cmd('nmcli r wifi off')
+        else:
+            response = cmd('nmcli r wifi')
+            return 'enabled' in response
+
     # returned the ssid of the current network
     def current(self):
         # list active connections for all interfaces
@@ -281,37 +295,23 @@ class Nmcli0990Wireless(WirelessDriver):
         # return none if there was not an active connection
         return None
 
-    # return a list of wireless adapters
-    def interfaces(self):
-        # grab list of interfaces
-        response = cmd('nmcli dev')
+    # init
+    def __init__(self, interface=None):
+        self.interface(interface)
 
-        # parse response
-        interfaces = []
+    # clean up connections where partial is part of the connection name
+    # this is needed to prevent the following error after extended use:
+    # 'maximum number of pending replies per connection has been reached'
+    def _clean(self, partial):
+        # list matching connections
+        response = cmd('nmcli --fields UUID,NAME con show | grep {}'.format(
+            partial))
+
+        # delete all of the matching connections
         for line in response.splitlines():
-            if 'wifi' in line:
-                # this line has our interface name in the first column
-                interfaces.append(line.split()[0])
-
-        # return list
-        return interfaces
-
-    # return the current wireless adapter
-    def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
-
-    # enable/disable wireless networking
-    def power(self, power=None):
-        if power is True:
-            cmd('nmcli r wifi on')
-        elif power is False:
-            cmd('nmcli r wifi off')
-        else:
-            response = cmd('nmcli r wifi')
-            return 'enabled' in response
+            if len(line) > 0:
+                uuid = line.split()[0]
+                cmd('nmcli con delete uuid {}'.format(uuid))
 
 
 # Linux wpa_supplicant Driver

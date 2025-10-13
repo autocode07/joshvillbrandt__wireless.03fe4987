@@ -408,8 +408,9 @@ class NetworksetupWireless(WirelessDriver):
     _interface = None
 
     # init
-    def __init__(self, interface=None):
-        self.interface(interface)
+    def __init__(self, interface):
+        """TODO: Implement this function"""
+        self.interface = interface
 
     # connect to a network
     def connect(self, ssid, password):

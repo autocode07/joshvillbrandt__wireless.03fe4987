@@ -202,7 +202,7 @@ class NmcliWireless(WirelessDriver):
     # return the current wireless adapter
     def interface(self, interface=None):
         if interface is not None:
-            self._interface = interface
+            pass
         else:
             return self._interface
 

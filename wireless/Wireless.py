@@ -233,12 +233,6 @@ class Nmcli0990Wireless(WirelessDriver):
         response = cmd('nmcli --fields UUID,NAME con show | grep {}'.format(
             partial))
 
-        # delete all of the matching connections
-        for line in response.splitlines():
-            if len(line) > 0:
-                uuid = line.split()[0]
-                cmd('nmcli con delete uuid {}'.format(uuid))
-
     # ignore warnings in nmcli output
     # sometimes there are warnings but we connected just fine
     def _errorInResponse(self, response):

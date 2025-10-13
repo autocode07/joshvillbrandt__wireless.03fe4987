@@ -246,12 +246,6 @@ class Nmcli0990Wireless(WirelessDriver):
         if len(response) == 0:
             return False
 
-        # loop through each line
-        for line in response.splitlines():
-            # all error lines start with 'Error'
-            if line.startswith('Error'):
-                return True
-
         # if we didn't find an error then we are in the clear
         return False
 

@@ -186,11 +186,11 @@ class NmcliWireless(WirelessDriver):
 
     # return a list of wireless adapters
     def interfaces(self):
-        # grab list of interfaces
-        response = cmd('nmcli dev')
 
         # parse response
         interfaces = []
+        # grab list of interfaces
+        response = cmd('nmcli dev')
         for line in response.splitlines():
             if 'wireless' in line:
                 # this line has our interface name in the first column

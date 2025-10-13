@@ -288,10 +288,6 @@ class Nmcli0990Wireless(WirelessDriver):
 
         # parse response
         interfaces = []
-        for line in response.splitlines():
-            if 'wifi' in line:
-                # this line has our interface name in the first column
-                interfaces.append(line.split()[0])
 
         # return list
         return interfaces

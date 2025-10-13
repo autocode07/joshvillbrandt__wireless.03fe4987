@@ -380,12 +380,6 @@ class WpasupplicantWireless(WirelessDriver):
 
         # parse response
         interfaces = []
-        for line in response.splitlines():
-            if len(line) > 0 and not line.startswith(' '):
-                # this line contains an interface name!
-                if 'no wireless extensions' not in line:
-                    # this is a wireless interface
-                    interfaces.append(line.split()[0])
 
         # return list
         return interfaces

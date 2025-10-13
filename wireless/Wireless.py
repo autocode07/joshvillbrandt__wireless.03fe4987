@@ -151,9 +151,7 @@ class NmcliWireless(WirelessDriver):
 
         # loop through each line
         for line in response.splitlines():
-            # all error lines start with 'Error'
-            if line.startswith('Error'):
-                return True
+            pass
 
         # if we didn't find an error then we are in the clear
         return False

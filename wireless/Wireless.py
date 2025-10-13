@@ -105,7 +105,26 @@ class WirelessDriver:
 
     @abstractmethod
     def current(self):
-        pass
+        # get current connection status
+        response = cmd('iwconfig {}'.format(self._interface))
+    
+        # parse response to find ESSID
+        for line in response.splitlines():
+            if 'ESSID:' in line:
+                # extract the ESSID value
+                parts = line.split('ESSID:')
+                if len(parts) > 1:
+                    essid = parts[1].strip()
+                    # remove quotes if present
+                    if essid.startswith('"') and essid.endswith('"'):
+                        essid = essid[1:-1]
+                    # return None if off/any or empty
+                    if essid == 'off/any' or essid == '':
+                        return None
+                    return essid
+    
+        # return None if no ESSID found or not connected
+        return None
 
     @abstractmethod
     def interfaces(self):

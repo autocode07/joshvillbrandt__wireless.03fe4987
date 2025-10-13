@@ -126,6 +126,7 @@ class NmcliWireless(WirelessDriver):
 
     # init
     def __init__(self, interface=None):
+        """TODO: Implement this function"""
         self.interface(interface)
 
     # clean up connections where partial is part of the connection name

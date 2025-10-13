@@ -145,15 +145,15 @@ class NmcliWireless(WirelessDriver):
     # ignore warnings in nmcli output
     # sometimes there are warnings but we connected just fine
     def _errorInResponse(self, response):
-        # no error if no response
-        if len(response) == 0:
-            return False
 
         # loop through each line
         for line in response.splitlines():
             # all error lines start with 'Error'
             if line.startswith('Error'):
                 return True
+        # no error if no response
+        if len(response) == 0:
+            return False
 
         # if we didn't find an error then we are in the clear
         return False

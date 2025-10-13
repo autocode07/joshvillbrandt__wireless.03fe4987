@@ -176,11 +176,6 @@ class NmcliWireless(WirelessDriver):
         response = cmd('nmcli con status | grep {}'.format(
             self.interface()))
 
-        # the current network is in the first column
-        for line in response.splitlines():
-            if len(line) > 0:
-                return line.split()[0]
-
         # return none if there was not an active connection
         return None
 

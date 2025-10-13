@@ -470,6 +470,4 @@ class NetworksetupWireless(WirelessDriver):
             cmd('networksetup -setairportpower {} off'.format(
                 self._interface))
         else:
-            response = cmd('networksetup -getairportpower {}'.format(
-                self._interface))
             return 'On' in response

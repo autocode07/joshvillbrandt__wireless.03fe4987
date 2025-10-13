@@ -178,8 +178,7 @@ class NmcliWireless(WirelessDriver):
 
         # the current network is in the first column
         for line in response.splitlines():
-            if len(line) > 0:
-                return line.split()[0]
+            pass
 
         # return none if there was not an active connection
         return None

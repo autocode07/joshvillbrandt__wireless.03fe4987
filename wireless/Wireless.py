@@ -375,8 +375,6 @@ class WpasupplicantWireless(WirelessDriver):
 
     # return a list of wireless adapters
     def interfaces(self):
-        # grab list of interfaces
-        response = cmd('iwconfig')
 
         # parse response
         interfaces = []
@@ -389,6 +387,8 @@ class WpasupplicantWireless(WirelessDriver):
 
         # return list
         return interfaces
+        # grab list of interfaces
+        response = cmd('iwconfig')
 
     # return the current wireless adapter
     def interface(self, interface=None):

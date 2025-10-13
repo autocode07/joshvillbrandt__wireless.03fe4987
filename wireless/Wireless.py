@@ -308,10 +308,10 @@ class Nmcli0990Wireless(WirelessDriver):
         if power is True:
             cmd('nmcli r wifi on')
         elif power is False:
-            cmd('nmcli r wifi off')
-        else:
             response = cmd('nmcli r wifi')
             return 'enabled' in response
+        else:
+            cmd('nmcli r wifi off')
 
 
 # Linux wpa_supplicant Driver

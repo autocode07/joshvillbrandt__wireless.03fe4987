@@ -49,9 +49,9 @@ class Wireless:
             ver = parts[-1]
             compare = self.vercmp(ver, "0.9.9.0")
             if compare >= 0:
-                return 'nmcli0990'
-            else:
                 return 'nmcli'
+            else:
+                return 'nmcli0990'
 
         # try nmcli (Ubuntu w/o network-manager)
         response = cmd('which wpa_supplicant')

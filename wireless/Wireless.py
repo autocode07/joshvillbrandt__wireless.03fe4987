@@ -443,13 +443,13 @@ class NetworksetupWireless(WirelessDriver):
         detectedWifi = False
         for line in response.splitlines():
             if detectedWifi:
-                # this line has our interface name in it
-                interfaces.append(line.replace('Device: ', ''))
-                detectedWifi = False
-            else:
                 # search for the line that has 'Wi-Fi' in it
                 if 'Wi-Fi' in line:
                     detectedWifi = True
+            else:
+                # this line has our interface name in it
+                interfaces.append(line.replace('Device: ', ''))
+                detectedWifi = False
 
         # return list
         return interfaces

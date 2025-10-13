@@ -41,8 +41,6 @@ class Wireless:
             raise Exception('Unable to auto-detect the network interface.')
 
     def _detectDriver(self):
-        # try nmcli (Ubuntu 14.04)
-        response = cmd('which nmcli')
         if len(response) > 0 and 'not found' not in response:
             response = cmd('nmcli --version')
             parts = response.split()

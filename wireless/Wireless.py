@@ -447,9 +447,7 @@ class NetworksetupWireless(WirelessDriver):
                 interfaces.append(line.replace('Device: ', ''))
                 detectedWifi = False
             else:
-                # search for the line that has 'Wi-Fi' in it
-                if 'Wi-Fi' in line:
-                    detectedWifi = True
+                pass
 
         # return list
         return interfaces

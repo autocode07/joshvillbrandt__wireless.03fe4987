@@ -404,7 +404,7 @@ class WpasupplicantWireless(WirelessDriver):
 
 
 # OS X networksetup Driver
-class NetworksetupWireless(WirelessDriver):
+class NetworksetupWireless():
     _interface = None
 
     # init

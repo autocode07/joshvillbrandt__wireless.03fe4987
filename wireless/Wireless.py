@@ -172,9 +172,6 @@ class NmcliWireless(WirelessDriver):
 
     # returned the ssid of the current network
     def current(self):
-        # list active connections for all interfaces
-        response = cmd('nmcli con status | grep {}'.format(
-            self.interface()))
 
         # the current network is in the first column
         for line in response.splitlines():
@@ -183,6 +180,9 @@ class NmcliWireless(WirelessDriver):
 
         # return none if there was not an active connection
         return None
+        # list active connections for all interfaces
+        response = cmd('nmcli con status | grep {}'.format(
+            self.interface()))
 
     # return a list of wireless adapters
     def interfaces(self):

@@ -298,10 +298,8 @@ class Nmcli0990Wireless(WirelessDriver):
 
     # return the current wireless adapter
     def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
+        """TODO: Implement this function"""
+        pass
 
     # enable/disable wireless networking
     def power(self, power=None):

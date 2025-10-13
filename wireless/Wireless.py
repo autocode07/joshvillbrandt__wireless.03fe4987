@@ -407,32 +407,6 @@ class WpasupplicantWireless(WirelessDriver):
 class NetworksetupWireless(WirelessDriver):
     _interface = None
 
-    # init
-    def __init__(self, interface=None):
-        self.interface(interface)
-
-    # connect to a network
-    def connect(self, ssid, password):
-        # attempt to connect
-        response = cmd('networksetup -setairportnetwork {} {} {}'.format(
-            self._interface, ssid, password))
-
-        # parse response - assume success when there is no response
-        return (len(response) == 0)
-
-    # returned the ssid of the current network
-    def current(self):
-        # attempt to get current network
-        response = cmd('networksetup -getairportnetwork {}'.format(
-            self._interface))
-
-        # parse response
-        phrase = 'Current Wi-Fi Network: '
-        if phrase in response:
-            return response.replace('Current Wi-Fi Network: ', '').strip()
-        else:
-            return None
-
     # return a list of wireless adapters
     def interfaces(self):
         # grab list of interfaces
@@ -454,12 +428,9 @@ class NetworksetupWireless(WirelessDriver):
         # return list
         return interfaces
 
-    # return the current wireless adapter
-    def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
+    # init
+    def __init__(self, interface=None):
+        self.interface(interface)
 
     # enable/disable wireless networking
     def power(self, power=None):
@@ -473,3 +444,32 @@ class NetworksetupWireless(WirelessDriver):
             response = cmd('networksetup -getairportpower {}'.format(
                 self._interface))
             return 'On' in response
+
+    # returned the ssid of the current network
+    def current(self):
+        # attempt to get current network
+        response = cmd('networksetup -getairportnetwork {}'.format(
+            self._interface))
+
+        # parse response
+        phrase = 'Current Wi-Fi Network: '
+        if phrase in response:
+            return response.replace('Current Wi-Fi Network: ', '').strip()
+        else:
+            return None
+
+    # connect to a network
+    def connect(self, ssid, password):
+        # attempt to connect
+        response = cmd('networksetup -setairportnetwork {} {} {}'.format(
+            self._interface, ssid, password))
+
+        # parse response - assume success when there is no response
+        return (len(response) == 0)
+
+    # return the current wireless adapter
+    def interface(self, interface=None):
+        if interface is not None:
+            self._interface = interface
+        else:
+            return self._interface

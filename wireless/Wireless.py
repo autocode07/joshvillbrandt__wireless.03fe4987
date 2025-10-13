@@ -121,7 +121,7 @@ class WirelessDriver:
 
 
 # Linux nmcli Driver < 0.9.9.0
-class NmcliWireless(WirelessDriver):
+class NmcliWireless():
     _interface = None
 
     # init

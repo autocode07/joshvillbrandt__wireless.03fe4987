@@ -83,10 +83,6 @@ class Wireless:
         return self._driver.interfaces()
 
     # return the current wireless adapter
-    def interface(self, interface=None):
-        return self._driver.interface(interface)
-
-    # return the current wireless adapter
     def power(self, power=None):
         return self._driver.power(power)
 

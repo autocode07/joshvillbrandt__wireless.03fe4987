@@ -96,27 +96,34 @@ class Wireless:
 
 
 # abstract class for all wireless drivers
+from abc import ABCMeta, abstractmethod
+
 class WirelessDriver:
     __metaclass__ = ABCMeta
 
     @abstractmethod
     def connect(self, ssid, password):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def current(self):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def interfaces(self):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def interface(self, interface=None):
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def power(self, power=None):
+        """TODO: Implement this function"""
         pass
 
 

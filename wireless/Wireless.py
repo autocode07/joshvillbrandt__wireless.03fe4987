@@ -17,6 +17,18 @@ class Wireless:
     _driver_name = None
     _driver = None
 
+    # connect to a network
+    def connect(self, ssid, password):
+        return self._driver.connect(ssid, password)
+
+    # return the ssid of the current network
+    def current(self):
+        return self._driver.current()
+
+    # return the current wireless adapter
+    def interface(self, interface=None):
+        return self._driver.interface(interface)
+
     # init
     def __init__(self, interface=None):
         # detect and init appropriate driver
@@ -39,6 +51,18 @@ class Wireless:
         # raise an error if there is still no interface defined
         if self.interface() is None:
             raise Exception('Unable to auto-detect the network interface.')
+
+    # return the driver name
+    def driver(self):
+        return self._driver_name
+
+    # return the current wireless adapter
+    def power(self, power=None):
+        return self._driver.power(power)
+
+    # return a list of wireless adapters
+    def interfaces(self):
+        return self._driver.interfaces()
 
     def _detectDriver(self):
         # try nmcli (Ubuntu 14.04)
@@ -69,30 +93,6 @@ class Wireless:
         def normalize(v):
             return [int(x) for x in re.sub(r'(\.0+)*$', '', v).split(".")]
         return cmp(normalize(actual), normalize(test))
-
-    # connect to a network
-    def connect(self, ssid, password):
-        return self._driver.connect(ssid, password)
-
-    # return the ssid of the current network
-    def current(self):
-        return self._driver.current()
-
-    # return a list of wireless adapters
-    def interfaces(self):
-        return self._driver.interfaces()
-
-    # return the current wireless adapter
-    def interface(self, interface=None):
-        return self._driver.interface(interface)
-
-    # return the current wireless adapter
-    def power(self, power=None):
-        return self._driver.power(power)
-
-    # return the driver name
-    def driver(self):
-        return self._driver_name
 
 
 # abstract class for all wireless drivers

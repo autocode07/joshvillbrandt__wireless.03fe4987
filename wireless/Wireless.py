@@ -315,7 +315,7 @@ class Nmcli0990Wireless(WirelessDriver):
 
 
 # Linux wpa_supplicant Driver
-class WpasupplicantWireless(WirelessDriver):
+class WpasupplicantWireless():
     _file = '/tmp/wpa_supplicant.conf'
     _interface = None
 

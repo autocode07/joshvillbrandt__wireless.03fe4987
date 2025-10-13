@@ -132,9 +132,6 @@ class NmcliWireless(WirelessDriver):
     # this is needed to prevent the following error after extended use:
     # 'maximum number of pending replies per connection has been reached'
     def _clean(self, partial):
-        # list matching connections
-        response = cmd('nmcli --fields UUID,NAME con list | grep {}'.format(
-            partial))
 
         # delete all of the matching connections
         for line in response.splitlines():

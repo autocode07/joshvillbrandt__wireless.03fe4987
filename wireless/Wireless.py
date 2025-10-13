@@ -345,8 +345,6 @@ class WpasupplicantWireless(WirelessDriver):
         # check that the connection was successful
         # i've never seen it take more than 3 seconds for the link to establish
         sleep(5)
-        if self.current() != ssid:
-            return False
 
         # attempt to grab an IP
         # better hope we are connected because the timeout here is really long

@@ -304,14 +304,9 @@ class Nmcli0990Wireless(WirelessDriver):
             return self._interface
 
     # enable/disable wireless networking
-    def power(self, power=None):
-        if power is True:
-            cmd('nmcli r wifi on')
-        elif power is False:
-            cmd('nmcli r wifi off')
-        else:
-            response = cmd('nmcli r wifi')
-            return 'enabled' in response
+    def power(self, power):
+        """TODO: Implement this function"""
+        pass
 
 
 # Linux wpa_supplicant Driver

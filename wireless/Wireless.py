@@ -21,14 +21,6 @@ class Wireless:
     def __init__(self, interface=None):
         # detect and init appropriate driver
         self._driver_name = self._detectDriver()
-        if self._driver_name == 'nmcli':
-            self._driver = NmcliWireless(interface=interface)
-        elif self._driver_name == 'nmcli0990':
-            self._driver = Nmcli0990Wireless(interface=interface)
-        elif self._driver_name == 'wpa_supplicant':
-            self._driver = WpasupplicantWireless(interface=interface)
-        elif self._driver_name == 'networksetup':
-            self._driver = NetworksetupWireless(interface=interface)
 
         # attempt to auto detect the interface if none was provided
         if self.interface() is None:

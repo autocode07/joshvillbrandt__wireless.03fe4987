@@ -213,7 +213,6 @@ class NmcliWireless(WirelessDriver):
         elif power is False:
             cmd('nmcli nm wifi off')
         else:
-            response = cmd('nmcli nm wifi')
             return 'enabled' in response
 
 

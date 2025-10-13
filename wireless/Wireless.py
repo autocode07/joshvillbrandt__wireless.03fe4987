@@ -319,9 +319,12 @@ class WpasupplicantWireless(WirelessDriver):
     _file = '/tmp/wpa_supplicant.conf'
     _interface = None
 
-    # init
-    def __init__(self, interface=None):
-        self.interface(interface)
+    # return the current wireless adapter
+    def interface(self, interface=None):
+        if interface is not None:
+            self._interface = interface
+        else:
+            return self._interface
 
     # connect to a network
     def connect(self, ssid, password):
@@ -355,23 +358,9 @@ class WpasupplicantWireless(WirelessDriver):
         # parse response
         return True
 
-    # returned the ssid of the current network
-    def current(self):
-        # get interface status
-        response = cmd('iwconfig {}'.format(
-            self.interface()))
-
-        # the current network is on the first line like ESSID:"network"
-        line = response.splitlines()[0]
-        line = line.replace('"', '')
-        parts = line.split('ESSID:')
-        if len(parts) > 1:
-            network = parts[1].strip()
-            if network != 'off/any':
-                return network
-
-        # return none if there was not an active connection
-        return None
+    # init
+    def __init__(self, interface=None):
+        self.interface(interface)
 
     # return a list of wireless adapters
     def interfaces(self):
@@ -390,12 +379,23 @@ class WpasupplicantWireless(WirelessDriver):
         # return list
         return interfaces
 
-    # return the current wireless adapter
-    def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
+    # returned the ssid of the current network
+    def current(self):
+        # get interface status
+        response = cmd('iwconfig {}'.format(
+            self.interface()))
+
+        # the current network is on the first line like ESSID:"network"
+        line = response.splitlines()[0]
+        line = line.replace('"', '')
+        parts = line.split('ESSID:')
+        if len(parts) > 1:
+            network = parts[1].strip()
+            if network != 'off/any':
+                return network
+
+        # return none if there was not an active connection
+        return None
 
     # enable/disable wireless networking
     def power(self, power=None):

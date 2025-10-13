@@ -373,30 +373,6 @@ class WpasupplicantWireless(WirelessDriver):
         # return none if there was not an active connection
         return None
 
-    # return a list of wireless adapters
-    def interfaces(self):
-        # grab list of interfaces
-        response = cmd('iwconfig')
-
-        # parse response
-        interfaces = []
-        for line in response.splitlines():
-            if len(line) > 0 and not line.startswith(' '):
-                # this line contains an interface name!
-                if 'no wireless extensions' not in line:
-                    # this is a wireless interface
-                    interfaces.append(line.split()[0])
-
-        # return list
-        return interfaces
-
-    # return the current wireless adapter
-    def interface(self, interface=None):
-        if interface is not None:
-            self._interface = interface
-        else:
-            return self._interface
-
     # enable/disable wireless networking
     def power(self, power=None):
         # not supported yet

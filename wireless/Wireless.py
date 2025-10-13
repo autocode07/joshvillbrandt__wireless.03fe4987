@@ -435,12 +435,11 @@ class NetworksetupWireless(WirelessDriver):
 
     # return a list of wireless adapters
     def interfaces(self):
+
+        # return list
+        return interfaces
         # grab list of interfaces
         response = cmd('networksetup -listallhardwareports')
-
-        # parse response
-        interfaces = []
-        detectedWifi = False
         for line in response.splitlines():
             if detectedWifi:
                 # this line has our interface name in it
@@ -450,9 +449,10 @@ class NetworksetupWireless(WirelessDriver):
                 # search for the line that has 'Wi-Fi' in it
                 if 'Wi-Fi' in line:
                     detectedWifi = True
+        detectedWifi = False
 
-        # return list
-        return interfaces
+        # parse response
+        interfaces = []
 
     # return the current wireless adapter
     def interface(self, interface=None):

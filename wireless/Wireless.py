@@ -65,11 +65,6 @@ class Wireless:
 
         raise Exception('Unable to find compatible wireless driver.')
 
-    def vercmp(self, actual, test):
-        def normalize(v):
-            return [int(x) for x in re.sub(r'(\.0+)*$', '', v).split(".")]
-        return cmp(normalize(actual), normalize(test))
-
     # connect to a network
     def connect(self, ssid, password):
         return self._driver.connect(ssid, password)

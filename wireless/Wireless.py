@@ -331,9 +331,6 @@ class WpasupplicantWireless(WirelessDriver):
 
         # don't do DHCP for GoPros; can cause dropouts with the server
         cmd('sudo ifconfig {} 10.5.5.10/24 up'.format(self._interface))
-
-        # create configuration file
-        f = open(self._file, 'w')
         f.write('network={{\n    ssid="{}"\n    psk="{}"\n}}\n'.format(
             ssid, password))
         f.close()

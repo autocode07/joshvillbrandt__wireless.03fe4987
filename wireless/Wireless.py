@@ -437,9 +437,6 @@ class NetworksetupWireless(WirelessDriver):
     def interfaces(self):
         # grab list of interfaces
         response = cmd('networksetup -listallhardwareports')
-
-        # parse response
-        interfaces = []
         detectedWifi = False
         for line in response.splitlines():
             if detectedWifi:

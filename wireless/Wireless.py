@@ -210,11 +210,6 @@ class NmcliWireless(WirelessDriver):
     def power(self, power=None):
         if power is True:
             cmd('nmcli nm wifi on')
-        elif power is False:
-            cmd('nmcli nm wifi off')
-        else:
-            response = cmd('nmcli nm wifi')
-            return 'enabled' in response
 
 
 # Linux nmcli Driver >= 0.9.9.0
